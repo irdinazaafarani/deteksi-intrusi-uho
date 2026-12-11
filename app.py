@@ -10,88 +10,39 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ---------- Custom CSS untuk Tampilan Modern ----------
-st.markdown("""
-<style>
-    .block-container {
-        padding-top: 1.5rem;
-        padding-bottom: 2rem;
-    }
-    .hero-banner {
-        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
-        padding: 1.5rem 2rem;
-        border-radius: 14px;
-        color: #ffffff;
-        margin-bottom: 1.25rem;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
-    }
-    .hero-banner h1 {
-        color: #ffffff;
-        font-size: 1.75rem;
-        margin: 0 0 0.4rem 0;
-        font-weight: 700;
-    }
-    .hero-banner p {
-        color: #dbeafe;
-        font-size: 0.92rem;
-        margin: 0;
-        line-height: 1.5;
-    }
-    .badge-simulasi {
-        display: inline-block;
-        background-color: rgba(255, 255, 255, 0.16);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        color: #f8fafc;
-        font-size: 0.75rem;
-        font-weight: 600;
-        padding: 0.2rem 0.65rem;
-        border-radius: 999px;
-        margin-bottom: 0.6rem;
-        letter-spacing: 0.03em;
-    }
-    div[data-testid="stMetric"] {
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
-        padding: 0.9rem 1.1rem;
-        border-radius: 12px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    }
-    .legend-box {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        padding: 0.65rem 1rem;
-        border-radius: 10px;
-        font-size: 0.83rem;
-        margin-top: 0.5rem;
-    }
-    .legend-item {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        color: #334155;
-        font-weight: 500;
-    }
-    .dot {
-        height: 12px;
-        width: 12px;
-        border-radius: 3px;
-        display: inline-block;
-        border: 1px solid rgba(0,0,0,0.2);
-    }
-</style>
-""", unsafe_allow_html=True)
+# ---------- Custom CSS ----------
+css_style = (
+    "<style>"
+    ".block-container { padding-top: 1.5rem; padding-bottom: 2rem; }"
+    ".hero-banner { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%); "
+    "padding: 1.5rem 2rem; border-radius: 14px; color: #ffffff; margin-bottom: 1.25rem; "
+    "box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15); }"
+    ".hero-banner h1 { color: #ffffff; font-size: 1.7rem; margin: 0 0 0.4rem 0; font-weight: 700; }"
+    ".hero-banner p { color: #dbeafe; font-size: 0.92rem; margin: 0; line-height: 1.5; }"
+    ".badge-simulasi { display: inline-block; background-color: rgba(255,255,255,0.16); "
+    "border: 1px solid rgba(255,255,255,0.3); color: #f8fafc; font-size: 0.75rem; "
+    "font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.6rem; }"
+    "div[data-testid='stMetric'] { background-color: #f8fafc; border: 1px solid #e2e8f0; "
+    "padding: 0.9rem 1.1rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }"
+    ".legend-box { display: flex; flex-wrap: wrap; gap: 12px; background: #f8fafc; "
+    "border: 1px solid #e2e8f0; padding: 0.65rem 1rem; border-radius: 10px; font-size: 0.83rem; margin-top: 0.5rem; }"
+    ".legend-item { display: flex; align-items: center; gap: 6px; color: #334155; font-weight: 500; }"
+    ".dot { height: 12px; width: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.2); }"
+    "</style>"
+)
+st.markdown(css_style, unsafe_allow_html=True)
 
 # ---------- Hero Header ----------
-st.markdown("""
-<div class="hero-banner">
-    <span class="badge-simulasi">🛡️ CAMPUS NETWORK SOC • TOPOLOGI SIMULASI UNSW-NB15</span>
-    <h1>Deteksi Intrusi Jaringan Kampus UHO & Penentuan Isolasi Perangkat</h1>
-    <p>Sistem pendukung keputusan berbasis <b>LightGBM</b> & <b>Linear Discriminant Analysis (LDA)</b> dengan penelusuran jalur serangan otomatis menggunakan algoritma <b>Breadth-First Search (BFS)</b>. Keputusan akhir isolasi tetap memerlukan konfirmasi administrator jaringan.</p>
-</div>
-""", unsafe_allow_html=True)
+hero_html = (
+    '<div class="hero-banner">'
+    '<span class="badge-simulasi">🛡️ CAMPUS NETWORK SOC • TOPOLOGI SIMULASI UNSW-NB15</span>'
+    '<h1>Deteksi Intrusi Jaringan Kampus UHO & Penentuan Isolasi Perangkat</h1>'
+    '<p>Sistem pendukung keputusan berbasis <b>LightGBM</b> & <b>Linear Discriminant Analysis (LDA)</b> '
+    'dengan penelusuran jalur serangan otomatis menggunakan algoritma <b>Breadth-First Search (BFS)</b>. '
+    'Keputusan akhir isolasi tetap memerlukan konfirmasi administrator jaringan.</p>'
+    '</div>'
+)
+st.markdown(hero_html, unsafe_allow_html=True)
 
 @st.cache_resource
 def muat():
@@ -227,30 +178,10 @@ if "label" in contoh.columns:
 
 # ---------- Baris KPI Metrik ----------
 m1, m2, m3, m4 = st.columns(4)
-m1.metric(
-    "Peluang Serangan (LightGBM)",
-    f"{p_lgb:.3f}",
-    delta=f"{p_lgb - ambang:+.3f} dari ambang",
-    delta_color="inverse"
-)
-m2.metric(
-    "Peluang Serangan (LDA)",
-    f"{p_lda:.3f}",
-    delta=f"{p_lda - ambang:+.3f} dari ambang",
-    delta_color="inverse"
-)
-m3.metric(
-    "Status Klasifikasi",
-    "INTRUSI" if serangan else "AMAN",
-    delta=f"Label asli: {label_asli}" if label_asli else None,
-    delta_color="off"
-)
-m4.metric(
-    "Rekomendasi Isolasi (BFS)",
-    isolasi if isolasi else "Tidak Perlu",
-    delta=f"Sumber: {asal}",
-    delta_color="off"
-)
+m1.metric("Peluang Serangan (LightGBM)", f"{p_lgb:.3f}", delta=f"{p_lgb - ambang:+.3f} dari ambang", delta_color="inverse")
+m2.metric("Peluang Serangan (LDA)", f"{p_lda:.3f}", delta=f"{p_lda - ambang:+.3f} dari ambang", delta_color="inverse")
+m3.metric("Status Klasifikasi", "INTRUSI" if serangan else "AMAN", delta=f"Label asli: {label_asli}" if label_asli else None, delta_color="off")
+m4.metric("Rekomendasi Isolasi (BFS)", isolasi if isolasi else "Tidak Perlu", delta=f"Sumber: {asal}", delta_color="off")
 
 st.markdown("")
 
@@ -267,5 +198,37 @@ with tab1:
             st.info(f"ℹ️ **Info Perangkat:** **{asal}** terhubung langsung ke switch distribusi **{graf[asal][0]}** dalam topologi simulasi kampus UHO.")
         else:
             st.error(f"🚨 **Intrusi Terdeteksi!** — Aliran dari **{asal}** terklasifikasi sebagai serangan oleh model LightGBM (`{p_lgb:.3f}`).")
-            st.markdown(f"""
-            **Tindakan Isolasi Dis
+            st.markdown(f"**Tindakan Isolasi Disarankan:**\n- 🔒 **Putus / Karantina Port:** **`{isolasi}`** (hop pertama terdekat dari `{asal}` untuk memutus rambatan menuju server pusat).")
+
+            st.markdown("**Rute Terpendek ke Server Pusat (BFS):**")
+            st.code(" ➔ ".join(jalur), language=None)
+
+            dampak = jangkauan(asal, 2)
+            st.markdown("**Perangkat dalam Radius 2 Lompatan (Cakupan Dampak):**")
+            for n, h in dampak.items():
+                if h > 0:
+                    st.markdown(f"- `{n}` — jarak **{h} lompatan** dari sumber")
+
+            st.warning("⚠️ **Catatan Administrator:** Alarm palsu (*false positive*) dapat terjadi. Verifikasi log paket sebelum mengeksekusi isolasi port pada switch.")
+
+    with col_kanan:
+        st.subheader("Peta Topologi Simulasi Kampus UHO")
+        st.graphviz_chart(dot(asal, jalur, isolasi), use_container_width=True)
+        legend_html = (
+            '<div class="legend-box">'
+            '<div class="legend-item"><span class="dot" style="background:#ef4444;"></span> Sumber Serangan</div>'
+            '<div class="legend-item"><span class="dot" style="background:#dcfce7; border-color:#16a34a;"></span> Sumber Normal</div>'
+            '<div class="legend-item"><span class="dot" style="background:#3b82f6;"></span> Titik Isolasi (BFS)</div>'
+            '<div class="legend-item"><span class="dot" style="background:#fef3c7; border-color:#f59e0b;"></span> Jalur Terancam</div>'
+            '<div class="legend-item"><span class="dot" style="background:#ecfdf5; border-color:#10b981;"></span> Server Pusat</div>'
+            '</div>'
+        )
+        st.markdown(legend_html, unsafe_allow_html=True)
+
+with tab2:
+    st.subheader(f"Nilai Fitur Aliran Jaringan — Sampel #{idx}")
+    df_fitur = pd.DataFrame({
+        "Nama Fitur": kolom,
+        "Nilai Input": [float(baris[c]) for c in kolom]
+    })
+    st.dataframe(df_fitur, use_container_width=True, hide_index=True)
